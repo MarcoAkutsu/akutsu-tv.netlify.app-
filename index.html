@@ -31,7 +31,7 @@
     <meta name="twitter:description" content="Lives frequentes de RuneScape 3 Brasil, money making, bosses e guias para iniciantes e veteranos no RS3.">
     <meta name="twitter:image" content="https://akutsu.tv/logo.png">
 
-    <!-- Fallback inteligente de imagens (carrega local no GitHub/Netlify e via URL no preview) -->
+    <!-- Fallback inteligente em cascata para ./logo.png e ./avatar.png -->
     <script>
         function handleImgFallback(img) {
             const step = parseInt(img.dataset.fallbackStep || "0", 10);
@@ -79,7 +79,7 @@
               "https://www.twitch.tv/akutsu_tv",
               "https://www.youtube.com/@Akutsu_TV",
               "https://kick.com/akutsu_tv",
-              "https://www.instagram.com/akutsu_tv/"
+              "https://www.instagram.com/Akutsu_TV"
             ],
             "knowsAbout": [
               "RuneScape 3",
@@ -99,7 +99,15 @@
               "name": "Onde assistir lives de RuneScape 3 em português?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Você pode assistir às lives de RuneScape 3 em português no canal Akutsu TV na Twitch (twitch.tv/akutsu_tv) e também na Kick (kick.com/akutsu_tv), além de acompanhar vídeos e guias completos no YouTube (@Akutsu_TV)."
+                "text": "Você pode assistir às lives de RuneScape 3 em português no canal Akutsu TV na Twitch (twitch.tv/akutsu_tv), no YouTube (@Akutsu_TV/live) e também na Kick (kick.com/akutsu_tv)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como começar no RuneScape 3 do jeito certo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O canal Akutsu TV traz dicas essenciais para iniciantes no RuneScape 3, cobrindo interface, combate, evolução de conta e espaço aberto no chat das lives para tirar dúvidas ao vivo."
               }
             },
             {
@@ -107,23 +115,15 @@
               "name": "Como aprender money making e bosses no RS3?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nas lives e nos vídeos do YouTube do Akutsu TV compartilhamos métodos atualizados de money making no RS3 para diferentes níveis de conta, além de guias, mecânicas e gameplay ao vivo de bosses."
+                "text": "Nas lives e nos vídeos do YouTube do Akutsu TV compartilhamos estratégias eficientes de money making no RS3 para farmar gold em diferentes níveis de conta, além de guias e gameplay ao vivo de bosses."
               }
             },
             {
               "@type": "Question",
-              "name": "Como funciona o sorteio mensal do Akutsu TV?",
+              "name": "Como participar do sorteio mensal do Akutsu TV?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "O sorteio mensal de RuneScape 3 acontece sempre no final do mês e é exclusivo para membros do canal no YouTube e inscritos (subs) na Twitch."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "O canal serve para iniciantes no RuneScape 3?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sim! O canal Akutsu TV tem foco tanto em iniciantes quanto em jogadores avançados, com dicas de interface, combate, progressão de conta e espaço aberto no chat das lives para tirar dúvidas em tempo real."
               }
             }
           ]
@@ -132,10 +132,10 @@
     }
     </script>
 
-    <!-- Google Fonts: Chakra Petch (Display Samurai/HUD), Montserrat (Body), Noto Serif JP (Kanjis) -->
+    <!-- Google Fonts: Chakra Petch (Display Samurai/HUD), Inter (Body), Noto Serif JP (Kanjis) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -145,15 +145,17 @@
                 extend: {
                     fontFamily: {
                         display: ['"Chakra Petch"', 'sans-serif'],
-                        sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                         jp: ['"Noto Serif JP"', 'serif'],
                     },
                     colors: {
                         sumi: {
-                            bg: '#09090B',
-                            card: '#111116',
+                            bg: '#0E0F13',
+                            card: '#14151C',
                             paper: '#F4EFE6',
-                            smoke: '#A39D95',
+                            smoke: '#A6A29B',
+                            gold: '#D9A13B',
+                            goldDark: '#C89236',
                         }
                     }
                 }
@@ -163,49 +165,32 @@
 
     <style>
         /* =====================================================================
-           VARIÁVEIS DO TEMA SHOWDOWN (5 CORES INTERCAMBIÁVEIS)
+           VARIÁVEIS DO TEMA SHOWDOWN (5 CORES + DOURADO RAIMON FIXO)
            ===================================================================== */
         :root {
-            --accent: #FF1A1A;
-            --accent-glow: #FF3B3B;
-            --accent-rgb: 255, 26, 26;
-            --bg-sumi: #09090B;
-            --surface-card: rgba(17, 17, 22, 0.88);
+            --accent: #E01E37;
+            --accent-glow: #FF334E;
+            --accent-rgb: 224, 30, 55;
+            --gold: #D9A13B;
+            --gold-dark: #C89236;
+            --gold-rgb: 217, 161, 59;
+            --bg-charcoal: #0E0F13;
+            --surface-card: rgba(20, 21, 28, 0.88);
             --text-paper: #F4EFE6;
-            --text-smoke: #A39D95;
+            --text-smoke: #A6A29B;
         }
 
         body {
-            background-color: var(--bg-sumi);
+            background-color: var(--bg-charcoal);
             color: var(--text-paper);
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Textura sutil de papel / grunge sumi-e via SVG noise */
-        .grunge-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Vinheta atmosférica com brilho sutil na cor do tema */
-        .sumi-vignette {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse 70% 42% at 50% -5%, rgba(var(--accent-rgb), 0.14) 0%, transparent 70%),
-                radial-gradient(circle at 85% 85%, rgba(var(--accent-rgb), 0.06) 0%, transparent 55%),
-                radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
-            transition: background 0.4s ease;
-        }
-
+        /* =====================================================================
+           CAMADAS DE ATMOSFERA: HACHURAS SUMI-E, RAIMON E GRÃO
+           ===================================================================== */
         /* Canvas de Brasas & Cinzas */
         #embers-canvas {
             position: fixed;
@@ -216,7 +201,40 @@
             pointer-events: none;
         }
 
-        /* Marca d'água de Kanjis verticais ao fundo */
+        /* Vinheta escura com brilho sutil do tema */
+        .sumi-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 68% 45% at 50% 0%, rgba(var(--accent-rgb), 0.13) 0%, transparent 72%),
+                radial-gradient(circle at 12% 85%, rgba(var(--gold-rgb), 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, transparent 45%, rgba(4, 4, 6, 0.78) 100%);
+            transition: background 0.4s ease;
+        }
+
+        /* Textura grunge / papel washi */
+        .grunge-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Padrão de hachuras japonesas (sumi-e diagonal brush hatching) */
+        .sumi-hatching {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke='%23F4EFE6' stroke-opacity='0.055' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M-4 10 L10 -4 M-4 22 L22 -4 M-4 34 L34 -4 M4 38 L38 4 M16 38 L38 16 M28 38 L38 28'/%3E%3Cpath d='M2 30 L14 18 M20 14 L30 4' stroke='%23D9A13B' stroke-opacity='0.05' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Padrão geométrico japonês Raimon / Sayagata em baixa opacidade */
+        .raimon-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 0 H48 V48 H0 Z M6 6 H42 V42 H6 Z M6 18 H30 V30 H18 V24 H24' fill='none' stroke='%23D9A13B' stroke-opacity='0.075' stroke-width='1.5'/%3E%3C/svg%3E");
+        }
+
+        /* Marca d'água de Kanjis verticais */
         .kanji-watermark {
             writing-mode: vertical-rl;
             text-orientation: upright;
@@ -224,17 +242,43 @@
             user-select: none;
             pointer-events: none;
             color: var(--text-paper);
-            opacity: 0.032;
+            opacity: 0.038;
             letter-spacing: 0.4em;
         }
 
-        /* Cards Showdown com cantos cortados (HUD angular) + glassmorphism */
+        /* =====================================================================
+           MOLDURAS DOURADAS RAIMON (KEY-FRET NOS 4 CANTOS)
+           ===================================================================== */
+        .raimon-box {
+            position: relative;
+            background: rgba(16, 17, 23, 0.90);
+            border: 1px solid rgba(217, 161, 59, 0.34);
+            box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.92), inset 0 0 0 1px rgba(217, 161, 59, 0.08);
+        }
+
+        .raimon-corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            pointer-events: none;
+            z-index: 15;
+            color: var(--gold);
+        }
+        .raimon-corner.tl { top: -3px; left: -3px; }
+        .raimon-corner.tr { top: -3px; right: -3px; transform: scaleX(-1); }
+        .raimon-corner.bl { bottom: -3px; left: -3px; transform: scaleY(-1); }
+        .raimon-corner.br { bottom: -3px; right: -3px; transform: scale(-1, -1); }
+
+        /* =====================================================================
+           CARDS SHOWDOWN COM HACHURAS JAPONESAS + CANTOS ANGULARES
+           ===================================================================== */
         .showdown-card {
             position: relative;
-            background: var(--surface-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(244, 239, 230, 0.09);
+            background-color: var(--surface-card);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23F4EFE6' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M-2 8 L8 -2 M-2 20 L20 -2 M-2 32 L32 -2 M10 34 L34 10 M22 34 L34 22'/%3E%3C/g%3E%3C/svg%3E");
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(217, 161, 59, 0.2);
             clip-path: polygon(
                 0 12px,
                 12px 0,
@@ -262,8 +306,8 @@
 
         .showdown-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(var(--accent-rgb), 0.45);
-            box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85), 0 0 22px -10px rgba(var(--accent-rgb), 0.25);
+            border-color: rgba(217, 161, 59, 0.55);
+            box-shadow: 0 20px 42px -18px rgba(0, 0, 0, 0.9), 0 0 24px -10px rgba(var(--accent-rgb), 0.28);
         }
 
         .showdown-card:hover::before {
@@ -280,131 +324,157 @@
             content: "";
             position: absolute;
             top: -50%;
-            left: -130%;
+            left: -135%;
             width: 65%;
             height: 200%;
             background: linear-gradient(
                 115deg,
                 transparent 0%,
-                rgba(255, 255, 255, 0.06) 35%,
-                rgba(255, 255, 255, 0.28) 50%,
-                rgba(255, 255, 255, 0.06) 65%,
+                rgba(255, 255, 255, 0.08) 35%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0.08) 65%,
                 transparent 100%
             );
             transform: skewX(-22deg);
             pointer-events: none;
-            transition: left 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-            z-index: 3;
+            transition: left 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 4;
         }
 
         .katana-slash:hover::after {
             left: 165%;
         }
 
-        /* Selo Hanko */
+        /* Títulos de seção com hachura / pincelada de tinta atrás */
+        .title-brush-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .title-brush-wrap::after {
+            content: "";
+            position: absolute;
+            left: -6px;
+            right: -12px;
+            bottom: 2px;
+            height: 10px;
+            background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45) 0%, rgba(var(--accent-rgb), 0.14) 75%, transparent 100%);
+            transform: skewX(-18deg);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Selo Hanko Japonês */
         .hanko-seal {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             border: 2px solid var(--accent);
-            padding: 2px 6px;
+            padding: 3px 7px;
             color: var(--accent);
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             line-height: 1;
-            box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 0 12px rgba(var(--accent-rgb), 0.18);
-            background: rgba(var(--accent-rgb), 0.08);
-            transform: rotate(-2deg);
+            box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 0 14px rgba(var(--accent-rgb), 0.22);
+            background: rgba(var(--accent-rgb), 0.1);
+            transform: rotate(-3deg);
             user-select: none;
         }
 
         /* Widget estilo Showdown HUD */
         .showdown-widget {
-            background: linear-gradient(90deg, rgba(17, 17, 22, 0.96) 0%, rgba(17, 17, 22, 0.82) 100%);
-            border: 1px solid rgba(244, 239, 230, 0.08);
+            background-color: rgba(18, 19, 26, 0.94);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M-2 10 L10 -2 M-2 24 L24 -2 M8 30 L30 8' stroke='%23D9A13B' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+            border: 1px solid rgba(217, 161, 59, 0.24);
             border-left: 4px solid var(--accent);
             clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
             transition: border-color 0.3s ease, transform 0.25s ease;
         }
-
         .showdown-widget:hover {
-            border-color: rgba(var(--accent-rgb), 0.45);
+            border-color: rgba(217, 161, 59, 0.55);
             border-left-color: var(--accent-glow);
             transform: translateX(3px);
         }
 
-        /* Moldura Showdown Scene Frame (Twitch / YouTube) */
-        .showdown-frame {
-            position: relative;
-            background: rgba(14, 14, 19, 0.92);
-            border: 1px solid rgba(244, 239, 230, 0.12);
-            box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
+        /* =====================================================================
+           BOTÕES OFICIAIS DE LIVE (TWITCH ROXO #9146FF & YOUTUBE VERMELHO #FF0000)
+           ===================================================================== */
+        .btn-twitch-live {
+            background: #9146FF;
+            color: #FFFFFF;
+            border: 1px solid #A970FF;
+            clip-path: polygon(0 9px, 9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+            box-shadow: 0 10px 28px -8px rgba(145, 70, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-twitch-live:hover {
+            background: #772CE8;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px -6px rgba(169, 112, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
-        /* Cantos metálicos/angulares do Scene Frame */
-        .frame-corner {
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            pointer-events: none;
-            z-index: 10;
-            transition: border-color 0.3s ease;
+        .btn-youtube-live {
+            background: #FF0000;
+            color: #FFFFFF;
+            border: 1px solid #FF4D4D;
+            clip-path: polygon(0 9px, 9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+            box-shadow: 0 10px 28px -8px rgba(255, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .frame-corner.tl { top: -1px; left: -1px; border-top: 3px solid var(--accent); border-left: 3px solid var(--accent); }
-        .frame-corner.tr { top: -1px; right: -1px; border-top: 3px solid var(--accent); border-right: 3px solid var(--accent); }
-        .frame-corner.bl { bottom: -1px; left: -1px; border-bottom: 3px solid var(--accent); border-left: 3px solid var(--accent); }
-        .frame-corner.br { bottom: -1px; right: -1px; border-bottom: 3px solid var(--accent); border-right: 3px solid var(--accent); }
+        .btn-youtube-live:hover {
+            background: #CC0000;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px -6px rgba(255, 77, 77, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
 
-        /* Botão Principal CTA Showdown */
+        /* Botão temático Showdown (para outros CTAs) */
         .btn-showdown {
             background: var(--accent);
             color: #FFFFFF;
             clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-            box-shadow: 0 10px 28px -8px rgba(var(--accent-rgb), 0.65);
+            box-shadow: 0 10px 26px -8px rgba(var(--accent-rgb), 0.65);
             transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
         }
         .btn-showdown:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 34px -6px rgba(var(--accent-rgb), 0.85);
+            box-shadow: 0 14px 32px -6px rgba(var(--accent-rgb), 0.85);
             filter: brightness(1.08);
         }
-
-        /* Ajuste de contraste automático quando o tema Branco Fantasma estiver ativo */
         html[data-theme="ghost"] .btn-showdown {
-            color: #09090B;
+            color: #0E0F13;
         }
 
-        /* Botão Secundário Outline Angular */
-        .btn-outline-showdown {
-            background: rgba(17, 17, 22, 0.85);
-            border: 1px solid rgba(244, 239, 230, 0.2);
+        /* Botão Secundário Outline Dourado/Angular */
+        .btn-outline-gold {
+            background: rgba(16, 17, 23, 0.88);
+            border: 1px solid rgba(217, 161, 59, 0.45);
             color: var(--text-paper);
             clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
             transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
         }
-        .btn-outline-showdown:hover {
-            border-color: var(--accent);
-            background: rgba(var(--accent-rgb), 0.12);
+        .btn-outline-gold:hover {
+            border-color: var(--gold);
+            background: rgba(217, 161, 59, 0.14);
             transform: translateY(-2px);
         }
 
-        /* Navbar com blur */
+        /* =====================================================================
+           NAVBAR & LOGO OFICIAL ./logo.png
+           ===================================================================== */
         .showdown-nav {
-            background: rgba(9, 9, 11, 0.88);
+            background: rgba(14, 15, 19, 0.90);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(244, 239, 230, 0.08);
+            border-bottom: 1px solid rgba(217, 161, 59, 0.22);
         }
 
-        /* Logo oficial na Navbar */
         .nav-brand-logo {
-            height: 36px;
+            height: 38px;
             width: auto;
             max-width: 190px;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.25));
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.25));
             transition: transform 0.25s ease, filter 0.25s ease;
         }
         @media (min-width: 640px) {
@@ -414,7 +484,7 @@
         }
         .nav-brand-logo:hover {
             transform: scale(1.03);
-            filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.55));
+            filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.55));
         }
 
         /* Seletor de cor ativo */
@@ -423,56 +493,66 @@
         }
         .swatch-btn.active {
             transform: scale(1.22);
-            box-shadow: 0 0 0 2px #09090B, 0 0 0 4px var(--accent);
+            box-shadow: 0 0 0 2px #0E0F13, 0 0 0 4px var(--accent);
         }
 
-        /* Animação lenta do anel HUD no Avatar */
+        /* =====================================================================
+           AVATAR CIRCULAR NO HERO SOBRE ENSO + ANÉIS DOURADOS QUEBRADOS
+           ===================================================================== */
         @keyframes spinSlow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .spin-sumi {
-            animation: spinSlow 28s linear infinite;
+        @keyframes spinSlowReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .spin-gold-cw {
+            animation: spinSlow 46s linear infinite;
+        }
+        .spin-gold-ccw {
+            animation: spinSlowReverse 62s linear infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-            .spin-sumi { animation: none; }
+            .spin-gold-cw, .spin-gold-ccw { animation: none; }
         }
 
-        /* Moldura Circular Showdown HUD para o Avatar ./avatar.png no Hero */
-        .hero-avatar-wrapper {
+        .hero-avatar-stage {
             position: relative;
-            width: 174px;
-            height: 174px;
+            width: 248px;
+            height: 248px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         @media (min-width: 640px) {
-            .hero-avatar-wrapper {
+            .hero-avatar-stage {
+                width: 296px;
+                height: 296px;
+            }
+        }
+
+        .hero-avatar-circle {
+            position: relative;
+            z-index: 3;
+            width: 186px;
+            height: 186px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 42%, #232430 0%, #0E0F13 100%);
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 36px rgba(var(--accent-rgb), 0.45), inset 0 0 24px rgba(0, 0, 0, 0.72);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        @media (min-width: 640px) {
+            .hero-avatar-circle {
                 width: 224px;
                 height: 224px;
             }
         }
-        .hero-avatar-circle {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 45%, #1d1d26 0%, #0b0b10 100%);
-            border: 3px solid var(--accent);
-            box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.42), inset 0 0 24px rgba(0, 0, 0, 0.7);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-        }
-        @media (min-width: 640px) {
-            .hero-avatar-circle {
-                width: 194px;
-                height: 194px;
-            }
-        }
-        .hero-avatar-wrapper:hover .hero-avatar-circle {
+        .hero-avatar-stage:hover .hero-avatar-circle {
             transform: scale(1.03);
-            box-shadow: 0 0 44px rgba(var(--accent-rgb), 0.62), inset 0 0 24px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 48px rgba(var(--accent-rgb), 0.65), inset 0 0 22px rgba(0, 0, 0, 0.6);
         }
         .hero-avatar-circle img {
             width: 100%;
@@ -482,7 +562,7 @@
             display: block;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .hero-avatar-wrapper:hover .hero-avatar-circle img {
+        .hero-avatar-stage:hover .hero-avatar-circle img {
             transform: scale(1.05);
         }
 
@@ -490,7 +570,7 @@
         details summary::-webkit-details-marker { display: none; }
         details[open] .faq-arrow {
             transform: rotate(180deg);
-            color: var(--accent);
+            color: var(--gold);
         }
 
         /* Scroll Reveal */
@@ -513,21 +593,21 @@
     <div class="grunge-overlay" aria-hidden="true"></div>
 
     <!-- Kanjis Verticais Sutis nas Laterais (Desktop) -->
-    <div class="kanji-watermark fixed left-3 top-28 text-6xl hidden xl:block z-0" aria-hidden="true">侍剣道</div>
-    <div class="kanji-watermark fixed right-3 bottom-16 text-6xl hidden xl:block z-0" aria-hidden="true">配信勝負</div>
+    <div class="kanji-watermark fixed left-2.5 top-28 text-6xl hidden 2xl:block z-0" aria-hidden="true">対決侍</div>
+    <div class="kanji-watermark fixed right-2.5 bottom-16 text-6xl hidden 2xl:block z-0" aria-hidden="true">勝負配信</div>
 
     <!-- =====================================================================
-         NAVEGAÇÃO SUPERIOR (FIXA + LOGO ./logo.png + 5 CORES DO SHOWDOWN)
+         NAVEGAÇÃO SUPERIOR (LOGO ./logo.png LIMPA + 5 CORES DO SHOWDOWN)
          ===================================================================== -->
     <header class="showdown-nav fixed top-0 left-0 right-0 z-40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Logo Oficial ./logo.png (sem texto duplicado) -->
-            <a href="#inicio" class="brand-link flex items-center shrink-0" aria-label="Akutsu TV - RuneScape 3 Brasil">
+            <!-- Logo Oficial ./logo.png (limpa, sem texto duplicado) -->
+            <a href="#inicio" class="flex items-center shrink-0" aria-label="Akutsu TV - RuneScape 3 Brasil">
                 <img
                     src="./logo.png"
                     data-fallback-1="https://akutsu.tv/logo.png"
                     data-fallback-2="https://raw.githubusercontent.com/MarcoAkutsu/akutsu-tv.netlify.app-/main/logo.png"
-                    alt="Akutsu TV - RuneScape 3 Brasil"
+                    alt="Akutsu TV"
                     class="nav-brand-logo"
                     onerror="handleImgFallback(this)"
                 >
@@ -535,27 +615,23 @@
 
             <!-- Links de Navegação Desktop -->
             <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6 font-display text-xs font-semibold tracking-[0.18em] uppercase text-sumi-smoke">
-                <a href="#conteudo" class="hover:text-sumi-paper transition-colors">Conteúdo</a>
-                <a href="#status" class="hover:text-sumi-paper transition-colors">Status</a>
-                <a href="#ao-vivo" class="hover:text-sumi-paper transition-colors">Ao Vivo</a>
-                <a href="#sobre" class="hover:text-sumi-paper transition-colors">Sobre</a>
+                <a href="#conteudo" class="hover:text-sumi-gold transition-colors">Conteúdo</a>
+                <a href="#status" class="hover:text-sumi-gold transition-colors">Status</a>
+                <a href="#ao-vivo" class="hover:text-sumi-gold transition-colors">Ao Vivo</a>
+                <a href="#plataformas" class="hover:text-sumi-gold transition-colors">Plataformas</a>
+                <a href="#sobre" class="hover:text-sumi-gold transition-colors">Sobre</a>
             </nav>
 
-            <!-- Seletor das 5 Cores do Showdown + Botão Assistir LIVE + Menu Mobile -->
+            <!-- Seletor das 5 Cores do Showdown + Menu Mobile -->
             <div class="flex items-center gap-2.5 sm:gap-3">
-                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10" role="group" aria-label="Seletor de cor do tema Showdown">
-                    <span class="hidden xl:inline font-display text-[10px] tracking-[0.16em] uppercase text-sumi-smoke mr-1">Tema</span>
-                    <button type="button" data-theme="crimson" title="Carmesim" aria-label="Tema Carmesim" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#FF1A1A]"></button>
-                    <button type="button" data-theme="shogun" title="Dourado Shogun" aria-label="Tema Dourado Shogun" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#F5B82E]"></button>
+                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-sumi-gold/25" role="group" aria-label="Seletor de cor do tema Showdown">
+                    <span class="hidden xl:inline font-display text-[10px] tracking-[0.16em] uppercase text-sumi-gold mr-1">Tema</span>
+                    <button type="button" data-theme="crimson" title="Carmesim" aria-label="Tema Carmesim" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#E01E37]"></button>
+                    <button type="button" data-theme="shogun" title="Dourado Shogun" aria-label="Tema Dourado Shogun" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#E5A93C]"></button>
                     <button type="button" data-theme="jade" title="Verde Jade" aria-label="Tema Verde Jade" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#10B981]"></button>
                     <button type="button" data-theme="ghost" title="Branco Fantasma" aria-label="Tema Branco Fantasma" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#F4F4F5]"></button>
                     <button type="button" data-theme="ronin" title="Azul Ronin" aria-label="Tema Azul Ronin" class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#3B82F6]"></button>
                 </div>
-
-                <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 btn-showdown katana-slash font-display text-[11px] font-bold tracking-[0.14em] uppercase shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
-                    Assistir LIVE
-                </a>
 
                 <!-- Botão Menu Mobile -->
                 <button id="mobile-menu-btn" type="button" aria-label="Abrir menu de navegação" class="md:hidden p-2 rounded-lg text-sumi-paper hover:bg-white/10 transition-colors">
@@ -565,13 +641,14 @@
         </div>
 
         <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0B0A0E]/95 backdrop-blur-xl px-6 py-4">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-sumi-gold/20 bg-[#0E0F13]/95 backdrop-blur-xl px-6 py-4">
             <nav class="flex flex-col gap-3 font-display text-sm tracking-[0.18em] uppercase text-sumi-paper">
-                <a href="#conteudo" class="mobile-link py-1.5 hover:text-[var(--accent)]">Conteúdo</a>
-                <a href="#status" class="mobile-link py-1.5 hover:text-[var(--accent)]">Status</a>
-                <a href="#ao-vivo" class="mobile-link py-1.5 hover:text-[var(--accent)]">Ao Vivo</a>
-                <a href="#sobre" class="mobile-link py-1.5 hover:text-[var(--accent)]">Sobre</a>
-                <a href="#faq" class="mobile-link py-1.5 hover:text-[var(--accent)]">FAQ</a>
+                <a href="#conteudo" class="mobile-link py-1.5 hover:text-sumi-gold">Conteúdo</a>
+                <a href="#status" class="mobile-link py-1.5 hover:text-sumi-gold">Status</a>
+                <a href="#ao-vivo" class="mobile-link py-1.5 hover:text-sumi-gold">Ao Vivo</a>
+                <a href="#plataformas" class="mobile-link py-1.5 hover:text-sumi-gold">Plataformas</a>
+                <a href="#sobre" class="mobile-link py-1.5 hover:text-sumi-gold">Sobre</a>
+                <a href="#faq" class="mobile-link py-1.5 hover:text-sumi-gold">FAQ</a>
             </nav>
         </div>
     </header>
@@ -580,105 +657,158 @@
     <main class="relative z-10">
 
         <!-- =====================================================================
-             HERO SECTION (SAMURAI EDITORIAL + AVATAR CIRCULAR ./avatar.png)
+             HERO SECTION — SHOWDOWN BANNER (FAIXA VERTICAL + ENSO + RAIMON + 2 LIVES)
              ===================================================================== -->
-        <section id="inicio" class="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6">
-            <div class="max-w-5xl mx-auto">
-                <div class="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-12 text-center md:text-left">
+        <section id="inicio" class="pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <!-- Moldura Principal Dourada com Cantos Geométricos Raimon -->
+                <div class="raimon-box sumi-hatching relative overflow-hidden p-6 sm:p-10 md:p-14">
 
-                    <!-- Avatar Oficial ./avatar.png em Moldura Circular Showdown HUD -->
-                    <div class="hero-avatar-wrapper shrink-0">
-                        <!-- Anel SVG Concêntrico Samurai HUD (girando suavemente) -->
-                        <svg class="spin-sumi absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-                            <circle cx="110" cy="110" r="105" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="28 14 6 14"/>
-                            <circle cx="110" cy="110" r="98" stroke="#F4EFE6" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 10"/>
-                            <path d="M110 2V12M110 208V218M2 110H12M208 110H218" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                    <!-- 4 Cantos Geométricos Raimon (Key-Fret Dourado #D9A13B) -->
+                    <svg class="raimon-corner tl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                    <svg class="raimon-corner tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                    <svg class="raimon-corner bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                    <svg class="raimon-corner br" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
 
-                        <!-- Círculo Principal com ./avatar.png -->
-                        <div class="hero-avatar-circle">
-                            <img
-                                src="./avatar.png"
-                                data-fallback-1="https://akutsu.tv/avatar.png"
-                                data-fallback-2="https://raw.githubusercontent.com/MarcoAkutsu/akutsu-tv.netlify.app-/main/avatar.png"
-                                alt="Avatar do Akutsu TV - Streamer de RuneScape 3 Brasil"
-                                onerror="handleImgFallback(this)"
-                            >
-                        </div>
+                    <!-- Faixa Vertical de Pincelada Rasgada na Borda Esquerda (Estilo Banner Showdown) -->
+                    <svg class="absolute left-0 top-0 bottom-0 h-full w-6 sm:w-12 md:w-16 pointer-events-none z-0 opacity-90" viewBox="0 0 70 500" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                        <path d="M0 0 H52 L44 38 L58 76 L46 125 L62 178 L48 232 L56 290 L42 348 L55 405 L44 456 L50 500 H0 Z" fill="var(--accent)"/>
+                        <path d="M56 18 L63 55 L57 96 M59 155 L66 198 L58 242 M54 322 L62 368 L53 418" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
 
-                        <!-- Pill de Status ancorada na base da moldura circular -->
-                        <span id="hero-status-pill" class="absolute bottom-0.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#09090B]/95 border border-white/15 font-display text-[10px] font-bold tracking-[0.2em] uppercase text-sumi-smoke shadow-lg whitespace-nowrap">
-                            <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-                            <span id="hero-status-label">OFFLINE</span>
-                        </span>
-                    </div>
+                    <!-- Padrões Diagonais Raimon / Sayagata nos Cantos Superior Esquerdo e Inferior Direito -->
+                    <div class="raimon-pattern absolute -top-10 -left-10 w-64 h-64 rotate-12 pointer-events-none opacity-80" aria-hidden="true"></div>
+                    <div class="raimon-pattern absolute -bottom-10 -right-10 w-72 h-72 -rotate-12 pointer-events-none opacity-80" aria-hidden="true"></div>
 
-                    <!-- Bloco de Texto do Hero -->
-                    <div class="flex-1 max-w-2xl">
-                        <!-- Badge / Eyebrow SEO -->
-                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 bg-white/[0.04] border border-white/10 mb-5" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);">
-                            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);"></span>
-                            <span class="font-display text-xs font-semibold tracking-[0.18em] uppercase text-sumi-paper">
-                                RuneScape 3 Brasil &nbsp;|&nbsp; AkutsuTV &nbsp;|&nbsp; Akutsu_TV
+                    <!-- Círculos Concêntricos Dourados Quebrados Irradiando por trás do Hero -->
+                    <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] pointer-events-none opacity-25 z-0" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+                        <circle cx="300" cy="300" r="165" stroke="#D9A13B" stroke-width="1.2" stroke-dasharray="65 24 22 30"/>
+                        <circle cx="300" cy="300" r="215" stroke="#D9A13B" stroke-width="1" stroke-dasharray="90 36 18 42"/>
+                        <circle cx="300" cy="300" r="265" stroke="#D9A13B" stroke-width="1" stroke-dasharray="110 45 30 50"/>
+                    </svg>
+
+                    <!-- Grid Principal do Hero (2 Colunas Desktop: Avatar + Conteúdo/Botões) -->
+                    <div class="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-14 pl-3 sm:pl-10 md:pl-14 text-center lg:text-left">
+
+                        <!-- COLUNA ESQUERDA: Avatar Circular ./avatar.png + Enso Vermelho + Anéis Dourados -->
+                        <div class="hero-avatar-stage shrink-0">
+                            <!-- Anel Externo Dourado Quebrado (Rotação Lenta) -->
+                            <svg class="spin-gold-cw absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+                                <circle cx="150" cy="150" r="144" stroke="#D9A13B" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="52 18 14 22"/>
+                                <circle cx="150" cy="150" r="134" stroke="#D9A13B" stroke-opacity="0.25" stroke-width="1.1" stroke-dasharray="28 16 8 18"/>
+                            </svg>
+
+                            <!-- Círculo Enso de Pincelada Vermelha Irregular (Igual ao Centro do Banner Showdown) -->
+                            <svg class="spin-gold-ccw absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] pointer-events-none z-1" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+                                <path d="M130 16 C192 14 244 64 244 128 C244 194 192 246 128 244 C64 242 16 192 18 128 C20 72 62 24 114 18" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="580 42" opacity="0.88"/>
+                                <path d="M126 11 C195 9 250 62 248 130 C246 198 190 250 124 247" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="45 14 120 20" opacity="0.55"/>
+                                <path d="M40 58 C24 82 14 108 15 136" stroke="#0E0F13" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                            </svg>
+
+                            <!-- Avatar Circular Oficial ./avatar.png -->
+                            <div class="hero-avatar-circle">
+                                <img
+                                    src="./avatar.png"
+                                    data-fallback-1="https://akutsu.tv/avatar.png"
+                                    data-fallback-2="https://raw.githubusercontent.com/MarcoAkutsu/akutsu-tv.netlify.app-/main/avatar.png"
+                                    alt="Avatar do Akutsu TV"
+                                    onerror="handleImgFallback(this)"
+                                >
+                            </div>
+
+                            <!-- Badge de Status Ancorado na Base do Círculo -->
+                            <span id="hero-status-pill" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#0E0F13]/95 border border-sumi-gold/40 font-display text-[11px] font-bold tracking-[0.2em] uppercase text-sumi-smoke shadow-xl whitespace-nowrap">
+                                <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                                <span id="hero-status-label">OFFLINE</span>
                             </span>
                         </div>
 
-                        <!-- Título Principal H1 + Selo Hanko -->
-                        <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-                            <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.04em] uppercase text-sumi-paper leading-none">
-                                Akutsu <span style="color: var(--accent);">TV</span>
-                            </h1>
-                            <span class="hanko-seal text-xs sm:text-sm hidden sm:inline-flex">RS3 BR</span>
-                        </div>
-
-                        <!-- Descrição Exata Preservada para SEO -->
-                        <p class="text-sm sm:text-base text-sumi-paper/90 font-normal leading-relaxed mb-8">
-                            Akutsu TV é um streamer brasileiro focado em RuneScape 3 (RS3). Lives frequentes com evolução de conta, money making, bosses, eventos e conteúdo para iniciantes e jogadores avançados.
-                        </p>
-
-                        <!-- Botões CTA Principais -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-                            <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="btn-showdown katana-slash w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 font-display text-sm sm:text-base font-bold tracking-[0.12em] uppercase">
-                                <span class="relative flex h-2.5 w-2.5">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-80"></span>
-                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-current"></span>
+                        <!-- COLUNA DIREITA: Eyebrow SEO, H1, Descrição e os 2 Botões Oficiais de Live -->
+                        <div class="flex-1 max-w-2xl">
+                            <!-- Subtítulo / Badge SEO com hachura -->
+                            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 bg-white/[0.04] border border-sumi-gold/30 mb-4" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);">
+                                <span class="font-jp text-xs font-bold" style="color: var(--gold);">対決</span>
+                                <span class="font-display text-xs font-semibold tracking-[0.16em] uppercase text-sumi-paper">
+                                    RuneScape 3 Brasil &nbsp;|&nbsp; AkutsuTV &nbsp;|&nbsp; Akutsu_TV
                                 </span>
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-                                Assistir LIVE na Twitch
-                            </a>
+                            </div>
 
-                            <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="btn-outline-showdown katana-slash w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 font-display text-sm sm:text-base font-semibold tracking-[0.12em] uppercase">
-                                <svg class="w-4 h-4 fill-current" style="color: var(--accent);" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                                Canal no YouTube
-                            </a>
+                            <!-- H1 + Selo Hanko -->
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
+                                <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.04em] uppercase text-sumi-paper leading-none">
+                                    Akutsu <span style="color: var(--accent);">TV</span>
+                                </h1>
+                                <span class="hanko-seal text-xs sm:text-sm">RS3 BR</span>
+                            </div>
+
+                            <p class="font-display text-sm sm:text-base font-semibold tracking-[0.22em] uppercase text-sumi-gold mb-4">
+                                Portal Oficial de Lives &amp; Conteúdo de RuneScape 3 Brasil
+                            </p>
+
+                            <!-- Descrição Original Preservada para SEO -->
+                            <p class="text-sm sm:text-base text-sumi-paper/90 leading-relaxed mb-7">
+                                Akutsu TV é um streamer brasileiro focado em RuneScape 3 (RS3). Lives frequentes com evolução de conta, money making, bosses, eventos e conteúdo para iniciantes e jogadores avançados.
+                            </p>
+
+                            <!-- DOIS BOTÕES PRINCIPAIS DE ASSISTIR LIVE AO LADO DO AVATAR -->
+                            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
+                                <!-- Botão 1: TWITCH (Roxo Oficial #9146FF) -->
+                                <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="btn-twitch-live katana-slash inline-flex items-center justify-center gap-2.5 px-6 py-4 font-display text-sm sm:text-[15px] font-bold tracking-[0.1em] uppercase">
+                                    <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                                    </span>
+                                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                                    <span>Assistir LIVE na Twitch</span>
+                                </a>
+
+                                <!-- Botão 2: YOUTUBE (Vermelho Oficial #FF0000) -->
+                                <a href="https://www.youtube.com/@Akutsu_TV/live" target="_blank" rel="noopener noreferrer" class="btn-youtube-live katana-slash inline-flex items-center justify-center gap-2.5 px-6 py-4 font-display text-sm sm:text-[15px] font-bold tracking-[0.1em] uppercase">
+                                    <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                                    </span>
+                                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                    <span>Assistir LIVE no YouTube</span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Divisor Sumi-e Brush Stroke -->
-        <div class="max-w-5xl mx-auto px-4" aria-hidden="true">
-            <svg class="w-full h-5 opacity-80" viewBox="0 0 1200 24" preserveAspectRatio="none" fill="none">
-                <path d="M12 14C180 6 420 18 660 11C890 4 1060 16 1188 10" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M40 17C240 12 520 20 820 14C1000 10 1120 17 1170 14" stroke="var(--text-paper)" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Divisor Golpe de Katana / Pincelada Horizontal Rasgada (Estilo Banner Showdown) -->
+        <div class="max-w-6xl mx-auto px-4" aria-hidden="true">
+            <svg class="w-full h-7" viewBox="0 0 1200 32" preserveAspectRatio="none" fill="none">
+                <path d="M4 18 C160 8 340 24 580 14 C820 4 1020 22 1196 10" stroke="#060608" stroke-width="9" stroke-linecap="round"/>
+                <path d="M8 17 C165 7 345 23 585 13 C825 3 1025 21 1192 10" stroke="var(--accent)" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M120 21 C340 16 620 24 940 15" stroke="#D9A13B" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
         </div>
 
         <!-- =====================================================================
              SEÇÃO 1 — CONTEÚDO DE RUNESCAPE 3
              ===================================================================== -->
-        <section id="conteudo" class="py-16 sm:py-24 px-4 sm:px-6 reveal">
+        <section id="conteudo" class="py-16 sm:py-22 px-4 sm:px-6 reveal">
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
                     <div>
                         <div class="flex items-center gap-3 mb-2">
-                            <span class="font-jp text-sm font-bold tracking-widest" style="color: var(--accent);">攻略</span>
+                            <span class="font-jp text-sm font-bold tracking-widest text-sumi-gold">攻略</span>
                             <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Pilares do Canal</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                            <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
                                 Conteúdo de RuneScape 3
                             </h2>
                             <span class="hanko-seal text-[10px]">RS3</span>
@@ -690,7 +820,7 @@
                     <!-- Card 1: Iniciantes -->
                     <article class="showdown-card katana-slash p-7 flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-white/10" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--accent);">
+                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-sumi-gold/35" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--gold);">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l2 2 3.5-4"/></svg>
                             </div>
                             <h3 class="font-display text-xl font-bold tracking-[0.06em] uppercase text-sumi-paper mb-2.5">Iniciantes</h3>
@@ -703,7 +833,7 @@
                     <!-- Card 2: Money Making -->
                     <article class="showdown-card katana-slash p-7 flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-white/10" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--accent);">
+                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-sumi-gold/35" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--gold);">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m2.5-7.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/></svg>
                             </div>
                             <h3 class="font-display text-xl font-bold tracking-[0.06em] uppercase text-sumi-paper mb-2.5">Money Making</h3>
@@ -716,7 +846,7 @@
                     <!-- Card 3: Bosses -->
                     <article class="showdown-card katana-slash p-7 flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-white/10" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--accent);">
+                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-sumi-gold/35" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--gold);">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a8 8 0 00-8 8c0 2.7 1.3 5 3.5 6.4V20a1 1 0 001 1h7a1 1 0 001-1v-2.6C18.7 16 20 13.7 20 11a8 8 0 00-8-8z"/><circle cx="9.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1.2" fill="currentColor"/><path stroke-linecap="round" d="M10 17v3m4-3v3"/></svg>
                             </div>
                             <h3 class="font-display text-xl font-bold tracking-[0.06em] uppercase text-sumi-paper mb-2.5">Bosses</h3>
@@ -729,7 +859,7 @@
                     <!-- Card 4: Lives -->
                     <article class="showdown-card katana-slash p-7 flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-white/10" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--accent);">
+                            <div class="w-12 h-12 mb-6 flex items-center justify-center bg-white/[0.04] border border-sumi-gold/35" style="clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); color: var(--gold);">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 8.5a5 5 0 000 7m7-7a5 5 0 010 7M5.5 5.5a9.2 9.2 0 000 13m13-13a9.2 9.2 0 010 13"/></svg>
                             </div>
                             <h3 class="font-display text-xl font-bold tracking-[0.06em] uppercase text-sumi-paper mb-2.5">Lives</h3>
@@ -745,14 +875,14 @@
         <!-- =====================================================================
              SEÇÃO 2 — STATUS DO CANAL (SHOWDOWN HUD WIDGETS)
              ===================================================================== -->
-        <section id="status" class="py-16 sm:py-24 px-4 sm:px-6 reveal">
+        <section id="status" class="py-12 sm:py-20 px-4 sm:px-6 reveal">
             <div class="max-w-6xl mx-auto">
                 <div class="mb-10">
                     <div class="flex items-center gap-3 mb-2">
-                        <span class="font-jp text-sm font-bold tracking-widest" style="color: var(--accent);">戦績</span>
+                        <span class="font-jp text-sm font-bold tracking-widest text-sumi-gold">戦績</span>
                         <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Showdown HUD Widgets</span>
                     </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                    <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
                         Status do Canal
                     </h2>
                 </div>
@@ -777,7 +907,7 @@
                     <div class="showdown-widget p-6 flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <span class="font-display text-xs font-semibold tracking-[0.2em] uppercase text-sumi-smoke">Seguidores</span>
-                            <span class="font-jp text-xs opacity-60" style="color: var(--accent);">仲間</span>
+                            <span class="font-jp text-xs text-sumi-gold/75">仲間</span>
                         </div>
                         <div>
                             <div id="follower-count" class="font-display text-4xl sm:text-5xl font-bold tracking-wider text-sumi-paper leading-none mb-2">
@@ -793,7 +923,7 @@
                     <div class="showdown-widget p-6 flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <span class="font-display text-xs font-semibold tracking-[0.2em] uppercase text-sumi-smoke">Último vídeo</span>
-                            <span class="font-jp text-xs opacity-60" style="color: var(--accent);">動画</span>
+                            <span class="font-jp text-xs text-sumi-gold/75">動画</span>
                         </div>
                         <div>
                             <div id="latest-video-title" class="font-display text-xl sm:text-2xl font-bold tracking-wide uppercase text-sumi-paper mb-1.5 line-clamp-2">
@@ -808,90 +938,51 @@
             </div>
         </section>
 
+        <!-- Divisor Golpe de Katana -->
+        <div class="max-w-6xl mx-auto px-4" aria-hidden="true">
+            <svg class="w-full h-7" viewBox="0 0 1200 32" preserveAspectRatio="none" fill="none">
+                <path d="M4 14 C220 24 460 6 700 18 C920 26 1080 10 1196 16" stroke="#060608" stroke-width="9" stroke-linecap="round"/>
+                <path d="M8 14 C225 23 465 6 705 18 C925 25 1085 10 1192 16" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+
         <!-- =====================================================================
-             SEÇÃO 3 — PLATAFORMAS & AO VIVO AGORA / ÚLTIMO VÍDEO
+             SEÇÃO 3 — AO VIVO AGORA & ÚLTIMO VÍDEO (MOLDURAS RAIMON DOURADAS)
              ===================================================================== -->
-        <section id="ao-vivo" class="py-16 sm:py-24 px-4 sm:px-6 reveal">
+        <section id="ao-vivo" class="py-16 sm:py-22 px-4 sm:px-6 reveal">
             <div class="max-w-6xl mx-auto">
                 <div class="mb-10">
                     <div class="flex items-center gap-3 mb-2">
-                        <span class="font-jp text-sm font-bold tracking-widest" style="color: var(--accent);">配信</span>
-                        <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Canais Oficiais &amp; Transmissão</span>
+                        <span class="font-jp text-sm font-bold tracking-widest text-sumi-gold">配信</span>
+                        <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Transmissão &amp; Conteúdo</span>
                     </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
-                        Plataformas &amp; Ao Vivo Agora
+                    <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                        Ao Vivo Agora &amp; Último Vídeo
                     </h2>
                 </div>
 
-                <!-- Botões das Plataformas -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                    <!-- Twitch -->
-                    <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
-                        <div class="w-11 h-11 shrink-0 flex items-center justify-center bg-[#9146FF]/15 text-[#9146FF] border border-[#9146FF]/30 group-hover:bg-[#9146FF] group-hover:text-white transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Twitch</div>
-                            <div class="text-xs text-sumi-smoke truncate">Lives de RS3</div>
-                        </div>
-                    </a>
-
-                    <!-- YouTube -->
-                    <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
-                        <div class="w-11 h-11 shrink-0 flex items-center justify-center bg-[#FF0000]/15 text-[#FF0000] border border-[#FF0000]/30 group-hover:bg-[#FF0000] group-hover:text-white transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">YouTube</div>
-                            <div class="text-xs text-sumi-smoke truncate">Guias e cortes</div>
-                        </div>
-                    </a>
-
-                    <!-- Kick -->
-                    <a href="https://kick.com/akutsu_tv" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
-                        <div class="w-11 h-11 shrink-0 flex items-center justify-center bg-[#53FC18]/15 text-[#53FC18] border border-[#53FC18]/30 group-hover:bg-[#53FC18] group-hover:text-[#09090B] transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6h3V6h3V3h6v6h-3v3h-3v0h3v3h3v6h-6v-3h-3v-3H9v6H3V3z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Kick</div>
-                            <div class="text-xs text-sumi-smoke truncate">Transmissão ao vivo</div>
-                        </div>
-                    </a>
-
-                    <!-- Instagram -->
-                    <a href="https://www.instagram.com/akutsu_tv/" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
-                        <div class="w-11 h-11 shrink-0 flex items-center justify-center bg-[#E1306C]/15 text-[#E1306C] border border-[#E1306C]/30 group-hover:bg-[#E1306C] group-hover:text-white transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Instagram</div>
-                            <div class="text-xs text-sumi-smoke truncate">Avisos e bastidores</div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Showcase 2 Colunas: Showdown Scene Frame (Twitch + Último Vídeo YouTube) -->
+                <!-- 2 Colunas: Player Twitch + Card Último Vídeo YouTube -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                    <!-- Esquerda/Principal: Ao vivo agora (Twitch Embed) -->
-                    <div class="lg:col-span-8 showdown-frame p-4 sm:p-5 flex flex-col">
-                        <span class="frame-corner tl"></span>
-                        <span class="frame-corner tr"></span>
-                        <span class="frame-corner bl"></span>
-                        <span class="frame-corner br"></span>
+                    <!-- Esquerda: Ao vivo agora (Twitch Embed) -->
+                    <div class="lg:col-span-8 raimon-box sumi-hatching p-4 sm:p-6 flex flex-col">
+                        <svg class="raimon-corner tl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner tr" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner bl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner br" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
 
                         <div class="flex items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background: var(--accent);"></span>
+                                <span class="w-2.5 h-2.5 rounded-full animate-pulse bg-[#9146FF]"></span>
                                 <h3 class="font-display text-lg font-bold tracking-[0.12em] uppercase text-sumi-paper">
-                                    Ao vivo agora
+                                    Ao vivo agora &mdash; Twitch
                                 </h3>
                             </div>
-                            <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="font-display text-xs tracking-[0.14em] uppercase text-sumi-smoke hover:text-sumi-paper transition-colors">
+                            <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="font-display text-xs tracking-[0.14em] uppercase text-sumi-gold hover:text-white transition-colors">
                                 Abrir na Twitch &nearr;
                             </a>
                         </div>
 
-                        <div class="relative w-full aspect-video bg-black/80 border border-white/10 overflow-hidden">
+                        <div class="relative w-full aspect-video bg-black/85 border border-sumi-gold/25 overflow-hidden">
                             <iframe
                                 id="twitch-embed"
                                 title="Transmissão ao vivo Akutsu TV na Twitch"
@@ -903,11 +994,11 @@
                     </div>
 
                     <!-- Direita: Último vídeo (YouTube) -->
-                    <div id="latest-video-box" class="lg:col-span-4 showdown-frame p-4 sm:p-5 flex flex-col justify-between">
-                        <span class="frame-corner tl"></span>
-                        <span class="frame-corner tr"></span>
-                        <span class="frame-corner bl"></span>
-                        <span class="frame-corner br"></span>
+                    <div id="latest-video-box" class="lg:col-span-4 raimon-box sumi-hatching p-4 sm:p-6 flex flex-col justify-between">
+                        <svg class="raimon-corner tl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner tr" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner bl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                        <svg class="raimon-corner br" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
 
                         <div>
                             <div class="flex items-center justify-between gap-3 mb-4">
@@ -917,8 +1008,8 @@
                                 <span class="hanko-seal text-[10px]">YT</span>
                             </div>
 
-                            <div id="youtube-video-container" class="w-full aspect-video bg-black/70 border border-white/10 flex flex-col items-center justify-center text-center p-5 mb-5">
-                                <div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-white/[0.05] border border-white/15" style="color: var(--accent);">
+                            <div id="youtube-video-container" class="w-full aspect-video bg-black/75 border border-sumi-gold/25 flex flex-col items-center justify-center text-center p-5 mb-5">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-[#FF0000]/15 border border-[#FF0000]/40 text-[#FF0000]">
                                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                                 </div>
                                 <p id="youtube-box-title" class="font-display text-sm font-bold tracking-wider uppercase text-sumi-paper mb-1">
@@ -930,7 +1021,7 @@
                             </div>
                         </div>
 
-                        <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="btn-outline-showdown katana-slash w-full py-3.5 px-5 inline-flex items-center justify-center gap-2 font-display text-xs sm:text-sm font-bold tracking-[0.14em] uppercase">
+                        <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="btn-outline-gold katana-slash w-full py-3.5 px-5 inline-flex items-center justify-center gap-2 font-display text-xs sm:text-sm font-bold tracking-[0.14em] uppercase">
                             Ver canal no YouTube &nearr;
                         </a>
                     </div>
@@ -939,28 +1030,33 @@
         </section>
 
         <!-- =====================================================================
-             AVISO DO DOJO (SORTEIO MENSAL DE RUNESCAPE 3)
+             BLOCO AVISO DO DOJO (SORTEIO MENSAL COM MOLDURA RAIMON DOURADA)
              ===================================================================== -->
         <section class="py-6 px-4 sm:px-6 reveal" aria-label="Aviso do Dojo - Sorteio Mensal">
             <div class="max-w-6xl mx-auto">
-                <div class="showdown-card p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent);">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="raimon-box sumi-hatching p-6 sm:p-9 overflow-hidden">
+                    <svg class="raimon-corner tl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                    <svg class="raimon-corner tr" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                    <svg class="raimon-corner bl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                    <svg class="raimon-corner br" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V2H26M2 10H14V18H8V14H10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <span class="hanko-seal text-[10px]">DOJO</span>
-                                <span class="font-display text-xs font-bold tracking-[0.2em] uppercase" style="color: var(--accent);">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="hanko-seal text-[11px]">道場 DOJO</span>
+                                <span class="font-display text-xs font-bold tracking-[0.22em] uppercase text-sumi-gold">
                                     Aviso do Dojo &bull; Sorteio Mensal
                                 </span>
                             </div>
                             <p class="text-sm sm:text-base text-sumi-paper leading-relaxed">
-                                Sorteio mensal de RuneScape 3 sempre no final do mês, exclusivo para <strong class="text-white">membros do YouTube</strong> e <strong class="text-white">inscritos na Twitch</strong>.
+                                Sorteio mensal de RuneScape 3 realizado sempre no final do mês, exclusivo para <strong class="text-white">membros do YouTube</strong> e <strong class="text-white">inscritos (subs) na Twitch</strong>.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 shrink-0">
-                            <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="btn-showdown katana-slash px-5 py-2.5 font-display text-xs font-bold tracking-[0.14em] uppercase">
+                            <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="btn-twitch-live katana-slash px-5 py-2.5 font-display text-xs font-bold tracking-[0.12em] uppercase">
                                 Ser Sub na Twitch
                             </a>
-                            <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="btn-outline-showdown katana-slash px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase">
+                            <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="btn-youtube-live katana-slash px-5 py-2.5 font-display text-xs font-bold tracking-[0.12em] uppercase">
                                 Membro no YouTube
                             </a>
                         </div>
@@ -970,18 +1066,81 @@
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 4 — SOBRE O AKUTSU TV
+             SEÇÃO 4 — PLATAFORMAS (CORES OFICIAIS DE CADA REDE)
              ===================================================================== -->
-        <section id="sobre" class="py-16 sm:py-24 px-4 sm:px-6 reveal">
+        <section id="plataformas" class="py-16 sm:py-20 px-4 sm:px-6 reveal">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="font-jp text-sm font-bold tracking-widest text-sumi-gold">拠点</span>
+                        <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Redes Oficiais</span>
+                    </div>
+                    <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                        Plataformas
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Twitch (#9146FF) -->
+                    <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center bg-[#9146FF]/15 text-[#9146FF] border border-[#9146FF]/40 group-hover:bg-[#9146FF] group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Twitch</div>
+                            <div class="text-xs text-sumi-smoke truncate">Lives de RS3</div>
+                        </div>
+                    </a>
+
+                    <!-- YouTube (#FF0000) -->
+                    <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center bg-[#FF0000]/15 text-[#FF0000] border border-[#FF0000]/40 group-hover:bg-[#FF0000] group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">YouTube</div>
+                            <div class="text-xs text-sumi-smoke truncate">Lives, guias e cortes</div>
+                        </div>
+                    </a>
+
+                    <!-- Kick (#53FC18) -->
+                    <a href="https://kick.com/akutsu_tv" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center bg-[#53FC18]/15 text-[#53FC18] border border-[#53FC18]/40 group-hover:bg-[#53FC18] group-hover:text-[#0E0F13] transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6h3V6h3V3h6v6h-3v3h-3v0h3v3h3v6h-6v-3h-3v-3H9v6H3V3z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Kick</div>
+                            <div class="text-xs text-sumi-smoke truncate">Transmissão ao vivo</div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram (#E1306C) -->
+                    <a href="https://www.instagram.com/Akutsu_TV" target="_blank" rel="noopener noreferrer" class="showdown-card katana-slash p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center bg-[#E1306C]/15 text-[#E1306C] border border-[#E1306C]/40 group-hover:bg-[#E1306C] group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-display text-base font-bold tracking-wider uppercase text-sumi-paper">Instagram</div>
+                            <div class="text-xs text-sumi-smoke truncate">Avisos e bastidores</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SEÇÃO 5 — SOBRE O AKUTSU TV (AVATAR REDONDO 56px + TEXTOS SEO)
+             ===================================================================== -->
+        <section id="sobre" class="py-12 sm:py-20 px-4 sm:px-6 reveal">
             <div class="max-w-5xl mx-auto">
                 <div class="showdown-card p-7 sm:p-12">
                     <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <span class="font-jp text-sm font-bold tracking-widest" style="color: var(--accent);">物語</span>
+                        <span class="font-jp text-sm font-bold tracking-widest text-sumi-gold">物語</span>
                         <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke">Identidade Oficial</span>
                     </div>
 
                     <div class="flex items-center gap-4 mb-6">
-                        <div class="w-[58px] h-[58px] shrink-0 rounded-full overflow-hidden border-2 shadow-lg" style="border-color: var(--accent); background: radial-gradient(circle at 50% 45%, #1d1d26 0%, #0b0b10 100%); box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.3);">
+                        <div class="w-14 h-14 shrink-0 rounded-full overflow-hidden border-2 border-sumi-gold shadow-lg" style="background: radial-gradient(circle at 50% 45%, #232430 0%, #0E0F13 100%); box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.32);">
                             <img
                                 src="./avatar.png"
                                 data-fallback-1="https://akutsu.tv/avatar.png"
@@ -992,7 +1151,7 @@
                             >
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
-                            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                            <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
                                 Sobre o Akutsu TV
                             </h2>
                             <span class="hanko-seal text-[10px]">OFICIAL</span>
@@ -1013,15 +1172,15 @@
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 5 — FAQ SEO (PERGUNTAS FREQUENTES — RUNESCAPE 3 BRASIL)
+             SEÇÃO 6 — FAQ SEO (PERGUNTAS FREQUENTES — RUNESCAPE 3 BRASIL)
              ===================================================================== -->
         <section id="faq" class="py-12 sm:py-20 px-4 sm:px-6 reveal">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-12">
-                    <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-smoke block mb-2">
+                    <span class="font-display text-xs tracking-[0.22em] uppercase text-sumi-gold block mb-2">
                         Dúvidas Frequentes
                     </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
+                    <h2 class="title-brush-wrap font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] uppercase text-sumi-paper">
                         Perguntas Frequentes &mdash; RuneScape 3 Brasil
                     </h2>
                 </div>
@@ -1033,7 +1192,17 @@
                             <svg class="faq-arrow w-5 h-5 text-sumi-smoke shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </summary>
                         <p class="mt-3.5 text-sm text-sumi-smoke leading-relaxed">
-                            Você pode assistir às lives de RuneScape 3 em português no canal Akutsu TV na <strong class="text-sumi-paper">Twitch (twitch.tv/akutsu_tv)</strong> e também na <strong class="text-sumi-paper">Kick (kick.com/akutsu_tv)</strong>, além de acompanhar vídeos e guias completos no <strong class="text-sumi-paper">YouTube (@Akutsu_TV)</strong>.
+                            Você pode assistir às lives de RuneScape 3 em português no canal Akutsu TV na <strong class="text-sumi-paper">Twitch (twitch.tv/akutsu_tv)</strong>, no <strong class="text-sumi-paper">YouTube (@Akutsu_TV/live)</strong> e também na <strong class="text-sumi-paper">Kick (kick.com/akutsu_tv)</strong>.
+                        </p>
+                    </details>
+
+                    <details class="showdown-card p-5 sm:p-6 group">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-base sm:text-lg font-semibold tracking-wide uppercase text-sumi-paper">
+                            <span>Como começar no RuneScape 3 do jeito certo?</span>
+                            <svg class="faq-arrow w-5 h-5 text-sumi-smoke shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <p class="mt-3.5 text-sm text-sumi-smoke leading-relaxed">
+                            O canal Akutsu TV traz dicas essenciais para iniciantes no RuneScape 3, cobrindo interface, combate, evolução de conta e espaço aberto no chat das lives para tirar dúvidas em tempo real.
                         </p>
                     </details>
 
@@ -1043,27 +1212,17 @@
                             <svg class="faq-arrow w-5 h-5 text-sumi-smoke shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </summary>
                         <p class="mt-3.5 text-sm text-sumi-smoke leading-relaxed">
-                            Nas lives e nos vídeos do YouTube do Akutsu TV compartilhamos métodos atualizados de money making no RS3 para diferentes níveis de conta, além de guias, mecânicas e gameplay ao vivo de bosses.
+                            Nas lives e nos vídeos do YouTube do Akutsu TV compartilhamos estratégias eficientes de money making no RS3 para farmar gold em diferentes níveis de conta, além de guias e gameplay ao vivo de bosses.
                         </p>
                     </details>
 
                     <details class="showdown-card p-5 sm:p-6 group">
                         <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-base sm:text-lg font-semibold tracking-wide uppercase text-sumi-paper">
-                            <span>Como funciona o sorteio mensal do Akutsu TV?</span>
+                            <span>Como participar do sorteio mensal do Akutsu TV?</span>
                             <svg class="faq-arrow w-5 h-5 text-sumi-smoke shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </summary>
                         <p class="mt-3.5 text-sm text-sumi-smoke leading-relaxed">
                             O sorteio mensal de RuneScape 3 acontece sempre no final do mês e é exclusivo para membros do canal no YouTube e inscritos (subs) na Twitch.
-                        </p>
-                    </details>
-
-                    <details class="showdown-card p-5 sm:p-6 group">
-                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-base sm:text-lg font-semibold tracking-wide uppercase text-sumi-paper">
-                            <span>O canal serve para iniciantes no RuneScape 3?</span>
-                            <svg class="faq-arrow w-5 h-5 text-sumi-smoke shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                        </summary>
-                        <p class="mt-3.5 text-sm text-sumi-smoke leading-relaxed">
-                            Sim! O canal Akutsu TV tem foco tanto em iniciantes quanto em jogadores avançados, com dicas de interface, combate, progressão de conta e espaço aberto no chat das lives para tirar dúvidas em tempo real.
                         </p>
                     </details>
                 </div>
@@ -1075,7 +1234,7 @@
     <!-- =====================================================================
          RODAPÉ
          ===================================================================== -->
-    <footer class="relative z-10 border-t border-white/10 bg-[#070709]/90 py-10 px-4 sm:px-6">
+    <footer class="relative z-10 border-t border-sumi-gold/25 bg-[#0A0B0E]/95 py-10 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-sumi-smoke">
             <div class="flex flex-col sm:flex-row items-center gap-4">
                 <a href="#inicio" aria-label="Voltar ao topo - Akutsu TV" class="shrink-0">
@@ -1083,7 +1242,7 @@
                         src="./logo.png"
                         data-fallback-1="https://akutsu.tv/logo.png"
                         data-fallback-2="https://raw.githubusercontent.com/MarcoAkutsu/akutsu-tv.netlify.app-/main/logo.png"
-                        alt="Akutsu TV - RuneScape 3 Brasil"
+                        alt="Akutsu TV"
                         class="h-[42px] w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
                         onerror="handleImgFallback(this)"
                     >
@@ -1092,11 +1251,11 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-5 font-display tracking-[0.14em] uppercase">
-                <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="hover:text-sumi-paper transition-colors">Twitch</a>
-                <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="hover:text-sumi-paper transition-colors">YouTube</a>
-                <a href="https://kick.com/akutsu_tv" target="_blank" rel="noopener noreferrer" class="hover:text-sumi-paper transition-colors">Kick</a>
-                <a href="https://www.instagram.com/akutsu_tv/" target="_blank" rel="noopener noreferrer" class="hover:text-sumi-paper transition-colors">Instagram</a>
-                <a href="#inicio" class="px-3 py-1.5 border border-white/15 hover:border-[var(--accent)] text-sumi-paper transition-colors">
+                <a href="https://www.twitch.tv/akutsu_tv" target="_blank" rel="noopener noreferrer" class="hover:text-[#A970FF] transition-colors">Twitch</a>
+                <a href="https://www.youtube.com/@Akutsu_TV" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF4D4D] transition-colors">YouTube</a>
+                <a href="https://kick.com/akutsu_tv" target="_blank" rel="noopener noreferrer" class="hover:text-[#53FC18] transition-colors">Kick</a>
+                <a href="https://www.instagram.com/Akutsu_TV" target="_blank" rel="noopener noreferrer" class="hover:text-[#E1306C] transition-colors">Instagram</a>
+                <a href="#inicio" class="px-3 py-1.5 border border-sumi-gold/35 hover:border-sumi-gold text-sumi-paper transition-colors">
                     Topo &uarr;
                 </a>
             </div>
@@ -1104,13 +1263,13 @@
     </footer>
 
     <!-- =====================================================================
-         JAVASCRIPT: AKUTSU_CONFIG, TEMAS SHOWDOWN, TWITCH EMBED & BRASAS CANVAS
+         JAVASCRIPT: AKUTSU_CONFIG, 5 TEMAS SHOWDOWN, TWITCH EMBED & BRASAS
          ===================================================================== -->
     <script>
         /**
          * CONFIGURAÇÃO CENTRAL DO SITE AKUTSU TV
-         * Configure `apiEndpoint` (ex: "/api/status") quando quiser puxar dados
-         * dinâmicos da Twitch/YouTube automaticamente.
+         * Configure `apiEndpoint` (ex: "/api/status") para carregar dados
+         * dinâmicos da Twitch/YouTube automaticamente, mantendo fallbacks seguros.
          */
         const AKUTSU_CONFIG = {
             twitchChannel: "akutsu_tv",
@@ -1123,11 +1282,11 @@
         };
 
         // =====================================================================
-        // 1. SELETOR DAS 5 CORES DO PACOTE SHOWDOWN (COM LOCALSTORAGE)
+        // 1. SELETOR DAS 5 CORES DO PACOTE SHOWDOWN (SALVO NO LOCALSTORAGE)
         // =====================================================================
         const SHOWDOWN_THEMES = {
-            crimson: { accent: "#FF1A1A", glow: "#FF3B3B", rgb: "255, 26, 26" },
-            shogun:  { accent: "#F5B82E", glow: "#FACC15", rgb: "245, 184, 46" },
+            crimson: { accent: "#E01E37", glow: "#FF334E", rgb: "224, 30, 55" },
+            shogun:  { accent: "#E5A93C", glow: "#FACC15", rgb: "229, 169, 60" },
             jade:    { accent: "#10B981", glow: "#34D399", rgb: "16, 185, 129" },
             ghost:   { accent: "#F4F4F5", glow: "#FFFFFF", rgb: "244, 244, 245" },
             ronin:   { accent: "#3B82F6", glow: "#60A5FA", rgb: "59, 130, 246" }
@@ -1166,7 +1325,7 @@
         })();
 
         // =====================================================================
-        // 2. EMBED DA TWITCH (DETECÇÃO DINÂMICA DE HOSTNAME) + YOUTUBE
+        // 2. EMBED RESPONSIVO DA TWITCH (PARENT DINÂMICO) + YOUTUBE
         // =====================================================================
         function initTwitchEmbed() {
             const iframe = document.getElementById("twitch-embed");
@@ -1188,7 +1347,7 @@
             if (!videoId) return;
             const container = document.getElementById("youtube-video-container");
             if (!container) return;
-            container.className = "w-full aspect-video bg-black border border-white/10 overflow-hidden mb-5";
+            container.className = "w-full aspect-video bg-black border border-sumi-gold/30 overflow-hidden mb-5";
             container.innerHTML = `
                 <iframe
                     src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}"
@@ -1202,7 +1361,7 @@
         }
 
         // =====================================================================
-        // 3. ATUALIZAÇÃO DINÂMICA DE STATUS (/api)
+        // 3. ATUALIZAÇÃO OPCIONAL DE STATUS VIA /api (SEM QUEBRAR SE FALHAR)
         // =====================================================================
         async function fetchChannelStatus() {
             if (!AKUTSU_CONFIG.apiEndpoint) return;
@@ -1211,29 +1370,27 @@
                 if (!res.ok) return;
                 const data = await res.json();
 
-                if (typeof data.isLive === "boolean") {
+                if (typeof data.isLive === "boolean" && data.isLive) {
                     const badge = document.getElementById("live-status-badge");
                     const text = document.getElementById("live-status-text");
                     const heroPill = document.getElementById("hero-status-pill");
                     const heroDot = document.getElementById("hero-status-dot");
                     const heroLabel = document.getElementById("hero-status-label");
 
-                    if (data.isLive) {
-                        if (badge) {
-                            badge.innerHTML = `<span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span> AO VIVO`;
-                            badge.style.borderColor = "var(--accent)";
-                            badge.style.color = "#FFFFFF";
-                        }
-                        if (text) {
-                            text.textContent = data.streamTitle || "Estamos ao vivo jogando RuneScape 3 na Twitch!";
-                        }
-                        if (heroPill && heroDot && heroLabel) {
-                            heroPill.style.borderColor = "var(--accent)";
-                            heroPill.style.color = "#FFFFFF";
-                            heroDot.style.background = "var(--accent)";
-                            heroDot.classList.add("animate-pulse");
-                            heroLabel.textContent = "AO VIVO";
-                        }
+                    if (badge) {
+                        badge.innerHTML = `<span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span> AO VIVO`;
+                        badge.style.borderColor = "var(--accent)";
+                        badge.style.color = "#FFFFFF";
+                    }
+                    if (text) {
+                        text.textContent = data.streamTitle || "Estamos ao vivo jogando RuneScape 3!";
+                    }
+                    if (heroPill && heroDot && heroLabel) {
+                        heroPill.style.borderColor = "var(--accent)";
+                        heroPill.style.color = "#FFFFFF";
+                        heroDot.style.background = "var(--accent)";
+                        heroDot.classList.add("animate-pulse");
+                        heroLabel.textContent = "AO VIVO";
                     }
                 }
                 if (data.followers != null) {
@@ -1275,11 +1432,11 @@
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
         document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
         // =====================================================================
-        // 5. CANVAS DE BRASAS & CINZAS (SHOWDOWN)
+        // 5. CANVAS DE BRASAS & CINZAS (REAGINDO AO MOUSE E À COR DO TEMA)
         // =====================================================================
         function initEmbersCanvas() {
             const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1311,7 +1468,7 @@
                 return {
                     x: Math.random() * width,
                     y: randomY ? Math.random() * height : height + 10,
-                    size: isEmber ? (Math.random() * 2.4 + 1.0) : (Math.random() * 3.5 + 1.5),
+                    size: isEmber ? (Math.random() * 2.4 + 1.0) : (Math.random() * 3.4 + 1.4),
                     speedY: -(Math.random() * 0.65 + 0.2),
                     speedX: (Math.random() - 0.5) * 0.45,
                     alpha: Math.random() * 0.55 + 0.2,
@@ -1358,7 +1515,7 @@
                         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                         ctx.fill();
                     } else {
-                        ctx.fillStyle = `rgba(244, 239, 230, ${p.alpha * 0.38})`;
+                        ctx.fillStyle = `rgba(217, 161, 59, ${p.alpha * 0.35})`;
                         ctx.translate(p.x, p.y);
                         ctx.rotate(p.wobble);
                         ctx.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);

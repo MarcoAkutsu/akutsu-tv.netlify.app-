@@ -13,7 +13,13 @@
     <meta name="author" content="Akutsu TV">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://akutsu.tv/">
-    <link rel="icon" type="image/png" href="./avatar.png">
+
+    <!-- Favicons em alta resolução + cache-busting (?v=3) para abas Retina e Google Search -->
+    <link id="dynamic-favicon" rel="icon" type="image/png" sizes="48x48" href="./avatar.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="./avatar.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="./avatar.png?v=3">
+    <link rel="shortcut icon" type="image/png" href="./avatar.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="./avatar.png?v=3">
 
     <!-- Open Graph / Discord / Facebook -->
     <meta property="og:type" content="website">
@@ -1730,83 +1736,10 @@
             try {
                 localStorage.setItem("akutsu_showdown_theme", themeKey);
             } catch (e) {}
-        }
 
-        document.querySelectorAll(".swatch-btn").forEach(btn => {
-            btn.addEventListener("click", () => applyShowdownTheme(btn.dataset.theme));
-        });
-
-        (function initTheme() {
-            let saved = "crimson";
-            try {
-                saved = localStorage.getItem("akutsu_showdown_theme") || "crimson";
-            } catch (e) {}
-            applyShowdownTheme(SHOWDOWN_THEMES[saved] ? saved : "crimson");
-        })();
-
-        // =====================================================================
-        // 2. MODAL CINEMATOGRÁFICO SHOWDOWN (YOUTUBE 16:9)
-        // =====================================================================
-        const videoModal = document.getElementById("video-modal");
-        const modalIframe = document.getElementById("modal-video-iframe");
-        const modalTitle = document.getElementById("modal-video-title");
-        const modalYtLink = document.getElementById("modal-youtube-link");
-        const modalCloseBtn = document.getElementById("modal-close-btn");
-
-        function openVideoModal(videoId, title) {
-            if (!videoModal || !modalIframe) return;
-            modalTitle.textContent = title || "Akutsu TV - RuneScape 3 Brasil";
-            modalYtLink.href = `https://youtu.be/${encodeURIComponent(videoId)}`;
-            modalIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
-            videoModal.classList.remove("hidden");
-            videoModal.classList.add("flex");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeVideoModal() {
-            if (!videoModal || !modalIframe) return;
-            videoModal.classList.add("hidden");
-            videoModal.classList.remove("flex");
-            modalIframe.src = "";
-            document.body.style.overflow = "";
-        }
-
-        if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeVideoModal);
-        if (videoModal) {
-            videoModal.addEventListener("click", (e) => {
-                if (e.target === videoModal) closeVideoModal();
-            });
-        }
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && videoModal && !videoModal.classList.contains("hidden")) {
-                closeVideoModal();
-            }
-        });
-
-        // =====================================================================
-        // 3. ABAS DA COLUNA "ÚLTIMA VOD DA LIVE" (TWITCH VOD <-> YOUTUBE VOD)
-        // =====================================================================
-        const tabVodTwitch = document.getElementById("tab-vod-twitch");
-        const tabVodYoutube = document.getElementById("tab-vod-youtube");
-        const panelVodTwitch = document.getElementById("panel-vod-twitch");
-        const panelVodYoutube = document.getElementById("panel-vod-youtube");
-
-        function switchVodTab(tab) {
-            if (!tabVodTwitch || !tabVodYoutube || !panelVodTwitch || !panelVodYoutube) return;
-            if (tab === "youtube") {
-                tabVodTwitch.classList.remove("active-twitch");
-                tabVodTwitch.setAttribute("aria-selected", "false");
-                tabVodYoutube.classList.add("active-youtube");
-                tabVodYoutube.setAttribute("aria-selected", "true");
-                panelVodTwitch.classList.add("hidden");
-                panelVodYoutube.classList.remove("hidden");
-            } else {
-                tabVodYoutube.classList.remove("active-youtube");
-                tabVodYoutube.setAttribute("aria-selected", "false");
-                tabVodTwitch.classList.add("active-twitch");
-                tabVodTwitch.setAttribute("aria-selected", "true");
-                panelVodYoutube.classList.add("hidden");
-                panelVodTwitch.classList.remove("hidden");
+            // Atualiza a borda do favicon circular na aba para acompanhar o tema
+            if (typeof renderCrispTabFavicon === "function") {
+                renderCrispTabFavicon(theme.accent);
             }
         }
 
@@ -2181,101 +2114,105 @@
         // =====================================================================
         // 7. CANVAS DE BRASAS & CINZAS (REAGINDO AO MOUSE E À COR DO TEMA)
         // =====================================================================
-        function initEmbersCanvas() {
-            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (prefersReduced) return;
+        // 8. FAVICON CIRCULAR EM ALTA DEFINIÇÃO (128x128 RETINA PARA A ABA)
+        // =====================================================================
+        let currentFaviconObjectUrl = null;
+        let cachedFaviconImg = null;
 
-            const canvas = document.getElementById("embers-canvas");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+        function drawFaviconBadge(img, accentColor) {
+            try {
+                const size = 128;
+                const canvas = document.createElement("canvas");
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return;
 
-            const particleCount = width < 768 ? 28 : 55;
-            const particles = [];
-            const mouse = { x: width / 2, y: height / 2, active: false };
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = "high";
 
-            window.addEventListener("resize", () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
+                // Fundo circular escuro para alto contraste em abas claras e escuras
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, 58, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fillStyle = "#0E0F13";
+                ctx.fill();
+                ctx.clip();
 
-            window.addEventListener("mousemove", (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-                mouse.active = true;
-            });
+                // Enquadra o avatar com leve zoom para destacar o rosto em 16x16 / 32x32
+                ctx.drawImage(img, 2, 4, size - 2, size - 2);
+                ctx.restore();
 
-            function createParticle(randomY = false) {
-                const isEmber = Math.random() > 0.35;
-                return {
-                    x: Math.random() * width,
-                    y: randomY ? Math.random() * height : height + 10,
-                    size: isEmber ? (Math.random() * 2.4 + 1.0) : (Math.random() * 3.4 + 1.4),
-                    speedY: -(Math.random() * 0.65 + 0.2),
-                    speedX: (Math.random() - 0.5) * 0.45,
-                    alpha: Math.random() * 0.55 + 0.2,
-                    isEmber: isEmber,
-                    wobble: Math.random() * Math.PI * 2,
-                    wobbleSpeed: Math.random() * 0.02 + 0.008
+                // Borda dupla Showdown (cor do tema + filete dourado)
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, 59, 0, Math.PI * 2);
+                ctx.lineWidth = 7;
+                ctx.strokeStyle = accentColor || "#FF1A1A";
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, 54, 0, Math.PI * 2);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#D9A13B";
+                ctx.stroke();
+
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const blobUrl = URL.createObjectURL(blob);
+                    let link = document.getElementById("dynamic-favicon");
+                    if (!link) {
+                        link = document.createElement("link");
+                        link.id = "dynamic-favicon";
+                        link.rel = "icon";
+                        link.type = "image/png";
+                        document.head.appendChild(link);
+                    }
+                    if (currentFaviconObjectUrl) {
+                        URL.revokeObjectURL(currentFaviconObjectUrl);
+                    }
+                    currentFaviconObjectUrl = blobUrl;
+                    link.href = blobUrl;
+                }, "image/png");
+            } catch (e) {
+                // Em caso de bloqueio de CORS, mantém silenciosamente o ./avatar.png?v=3
+            }
+        }
+
+        function renderCrispTabFavicon(accentColor) {
+            const color = accentColor || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FF1A1A";
+            if (cachedFaviconImg) {
+                drawFaviconBadge(cachedFaviconImg, color);
+                return;
+            }
+
+            const sources = [
+                "./avatar.png?v=3",
+                "https://raw.githubusercontent.com/MarcoAkutsu/akutsu-tv.netlify.app-/main/avatar.png"
+            ];
+
+            function tryLoad(index) {
+                if (index >= sources.length) return;
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = function () {
+                    cachedFaviconImg = img;
+                    drawFaviconBadge(img, color);
                 };
+                img.onerror = function () {
+                    tryLoad(index + 1);
+                };
+                img.src = sources[index];
             }
 
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(createParticle(true));
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.wobble += p.wobbleSpeed;
-                    p.y += p.speedY;
-                    p.x += p.speedX + Math.sin(p.wobble) * 0.35;
-
-                    if (mouse.active) {
-                        const dx = p.x - mouse.x;
-                        const dy = p.y - mouse.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 140 && dist > 0) {
-                            p.x += (dx / dist) * 0.45;
-                            p.y += (dy / dist) * 0.45;
-                        }
-                    }
-
-                    if (p.y < -15 || p.x < -20 || p.x > width + 20) {
-                        particles[i] = createParticle(false);
-                        continue;
-                    }
-
-                    ctx.save();
-                    if (p.isEmber) {
-                        ctx.fillStyle = `rgba(${activeEmberRGB}, ${p.alpha})`;
-                        ctx.shadowBlur = 10;
-                        ctx.shadowColor = `rgba(${activeEmberRGB}, 0.85)`;
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        ctx.fillStyle = `rgba(217, 161, 59, ${p.alpha * 0.35})`;
-                        ctx.translate(p.x, p.y);
-                        ctx.rotate(p.wobble);
-                        ctx.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
-                    }
-                    ctx.restore();
-                }
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
+            tryLoad(0);
         }
 
         window.onload = function () {
             initEmbersCanvas();
             initTwitchEmbed();
             loadChannelLiveAndVod();
+            renderCrispTabFavicon();
         };
     </script>
 </body>

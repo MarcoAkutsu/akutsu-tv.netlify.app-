@@ -1720,6 +1720,9 @@
         };
 
         let activeEmberRGB = SHOWDOWN_THEMES.crimson.rgb;
+        let currentFaviconObjectUrl = null;
+        let cachedFaviconImg = null;
+        let isFaviconLoading = false;
 
         function applyShowdownTheme(themeKey) {
             const theme = SHOWDOWN_THEMES[themeKey] || SHOWDOWN_THEMES.crimson;
@@ -2275,9 +2278,6 @@
         // =====================================================================
         // 8. FAVICON CIRCULAR EM ALTA DEFINIÇÃO (128x128 RETINA PARA A ABA)
         // =====================================================================
-        let currentFaviconObjectUrl = null;
-        let cachedFaviconImg = null;
-
         function drawFaviconBadge(img, accentColor) {
             try {
                 const size = 128;
@@ -2344,6 +2344,8 @@
                 drawFaviconBadge(cachedFaviconImg, color);
                 return;
             }
+            if (isFaviconLoading) return;
+            isFaviconLoading = true;
 
             const sources = [
                 "./avatar.png?v=3",
@@ -2351,12 +2353,17 @@
             ];
 
             function tryLoad(index) {
-                if (index >= sources.length) return;
+                if (index >= sources.length) {
+                    isFaviconLoading = false;
+                    return;
+                }
                 const img = new Image();
                 img.crossOrigin = "anonymous";
                 img.onload = function () {
                     cachedFaviconImg = img;
-                    drawFaviconBadge(img, color);
+                    isFaviconLoading = false;
+                    const activeColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || color;
+                    drawFaviconBadge(img, activeColor);
                 };
                 img.onerror = function () {
                     tryLoad(index + 1);

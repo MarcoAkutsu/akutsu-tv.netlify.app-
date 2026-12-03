@@ -1743,6 +1743,81 @@
             }
         }
 
+        document.querySelectorAll(".swatch-btn").forEach(btn => {
+            btn.addEventListener("click", () => applyShowdownTheme(btn.dataset.theme));
+        });
+
+        let savedShowdownTheme = "crimson";
+        try {
+            savedShowdownTheme = localStorage.getItem("akutsu_showdown_theme") || "crimson";
+        } catch (e) {}
+        applyShowdownTheme(savedShowdownTheme);
+
+        // =====================================================================
+        // 2. MODAL CINEMATOGRÁFICO SHOWDOWN (PLAYER YOUTUBE 16:9)
+        // =====================================================================
+        const videoModal = document.getElementById("video-modal");
+        const modalIframe = document.getElementById("modal-video-iframe");
+        const modalTitle = document.getElementById("modal-video-title");
+        const modalYtLink = document.getElementById("modal-youtube-link");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+
+        function openVideoModal(videoId, title) {
+            if (!videoModal || !modalIframe || !videoId) return;
+            if (modalTitle) modalTitle.textContent = title || "Assistindo vídeo";
+            modalIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+            if (modalYtLink) modalYtLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+            videoModal.classList.remove("hidden");
+            videoModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeVideoModal() {
+            if (!videoModal || !modalIframe) return;
+            videoModal.classList.add("hidden");
+            videoModal.classList.remove("flex");
+            modalIframe.src = "";
+            document.body.style.overflow = "";
+        }
+
+        window.openVideoModal = openVideoModal;
+
+        if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeVideoModal);
+        if (videoModal) {
+            videoModal.addEventListener("click", (e) => {
+                if (e.target === videoModal) closeVideoModal();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && videoModal && !videoModal.classList.contains("hidden")) {
+                closeVideoModal();
+            }
+        });
+
+        // =====================================================================
+        // 3. ABAS INTERATIVAS DE VOD (TWITCH / YOUTUBE)
+        // =====================================================================
+        const tabVodTwitch = document.getElementById("tab-vod-twitch");
+        const tabVodYoutube = document.getElementById("tab-vod-youtube");
+        const panelVodTwitch = document.getElementById("panel-vod-twitch");
+        const panelVodYoutube = document.getElementById("panel-vod-youtube");
+
+        function switchVodTab(tab) {
+            if (!tabVodTwitch || !tabVodYoutube || !panelVodTwitch || !panelVodYoutube) return;
+            const isYoutube = tab === "youtube";
+
+            panelVodTwitch.classList.toggle("hidden", isYoutube);
+            panelVodYoutube.classList.toggle("hidden", !isYoutube);
+
+            tabVodTwitch.classList.toggle("active-twitch", !isYoutube);
+            tabVodTwitch.setAttribute("aria-selected", String(!isYoutube));
+
+            tabVodYoutube.classList.toggle("active-youtube", isYoutube);
+            tabVodYoutube.setAttribute("aria-selected", String(isYoutube));
+        }
+
+        window.switchVodTab = switchVodTab;
+
         if (tabVodTwitch) tabVodTwitch.addEventListener("click", () => switchVodTab("twitch"));
         if (tabVodYoutube) tabVodYoutube.addEventListener("click", () => switchVodTab("youtube"));
 
@@ -2113,6 +2188,90 @@
 
         // =====================================================================
         // 7. CANVAS DE BRASAS & CINZAS (REAGINDO AO MOUSE E À COR DO TEMA)
+        // =====================================================================
+        function initEmbersCanvas() {
+            const canvas = document.getElementById("embers-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let width = 0;
+            let height = 0;
+            let particles = [];
+            let mouseX = 0;
+            let mouseY = 0;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+
+            function createParticle(startAtBottom) {
+                const isEmber = Math.random() > 0.35;
+                return {
+                    x: Math.random() * width,
+                    y: startAtBottom ? height + Math.random() * 40 : Math.random() * height,
+                    radius: isEmber ? Math.random() * 2.1 + 0.8 : Math.random() * 1.4 + 0.5,
+                    speedY: isEmber ? Math.random() * 0.75 + 0.3 : Math.random() * 0.35 + 0.12,
+                    speedX: (Math.random() - 0.5) * 0.45,
+                    alpha: isEmber ? Math.random() * 0.65 + 0.25 : Math.random() * 0.28 + 0.08,
+                    wobble: Math.random() * Math.PI * 2,
+                    wobbleSpeed: Math.random() * 0.025 + 0.01,
+                    isEmber
+                };
+            }
+
+            resizeCanvas();
+            const count = Math.min(65, Math.max(24, Math.floor(width / 24)));
+            for (let i = 0; i < count; i++) {
+                particles.push(createParticle(false));
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("mousemove", (e) => {
+                mouseX = (e.clientX / Math.max(1, width) - 0.5) * 0.6;
+                mouseY = (e.clientY / Math.max(1, height) - 0.5) * 0.25;
+            }, { passive: true });
+
+            function drawFrame() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    if (!prefersReducedMotion) {
+                        p.wobble += p.wobbleSpeed;
+                        p.y -= p.speedY + mouseY;
+                        p.x += p.speedX + Math.sin(p.wobble) * 0.35 + mouseX;
+                    }
+
+                    if (p.y < -20 || p.x < -30 || p.x > width + 30) {
+                        particles[i] = createParticle(true);
+                        continue;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    if (p.isEmber) {
+                        ctx.fillStyle = `rgba(${activeEmberRGB}, ${p.alpha})`;
+                        ctx.shadowBlur = 10;
+                        ctx.shadowColor = `rgba(${activeEmberRGB}, 0.8)`;
+                    } else {
+                        ctx.fillStyle = `rgba(217, 161, 59, ${p.alpha})`;
+                        ctx.shadowBlur = 0;
+                    }
+                    ctx.fill();
+                }
+
+                if (!prefersReducedMotion) {
+                    requestAnimationFrame(drawFrame);
+                }
+            }
+
+            drawFrame();
+        }
+
         // =====================================================================
         // 8. FAVICON CIRCULAR EM ALTA DEFINIÇÃO (128x128 RETINA PARA A ABA)
         // =====================================================================
